@@ -67,9 +67,7 @@ export function filterTasks(tasks, filters) {
     const matchesCategory =
       filters.category === "ALL" || task.category === filters.category;
     const inTitle = task.title.toLowerCase().includes(query);
-    const inDescription = (task.description || "")
-      .toLowerCase()
-      .includes(query);
+    const inDescription = (task.description || "").toLowerCase().includes(query);
     const matchesQuery = query === "" || inTitle || inDescription;
     return matchesStatus && matchesPriority && matchesCategory && matchesQuery;
   });

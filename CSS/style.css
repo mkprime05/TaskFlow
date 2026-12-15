@@ -11,6 +11,17 @@
   --status-cours: #DBEAFE;
   --status-terminee: #DCFCE7;
   --prio-haute: #FEE2E2;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
 }
 
 * {
@@ -38,7 +49,7 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 15px;
+  gap: var(--spacing-md);
 }
 
 .logo {
@@ -72,8 +83,8 @@ header {
 
 button {
   min-height: 44px;
-  padding: 10px 16px;
-  border-radius: 10px;
+  padding: 10px var(--spacing-md);
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   font-family: "Inter", sans-serif;
   font-size: 14px;
@@ -123,15 +134,15 @@ section h2 {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
 }
 
 .stat {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 14px;
-  padding: 20px;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
 }
 
 .stat p {
@@ -170,6 +181,10 @@ section h2 {
 
 .point-terminee {
   background-color: var(--color-success);
+}
+
+.point-retard {
+  background-color: var(--color-danger);
 }
 
 .progression {
@@ -287,8 +302,8 @@ textarea {
 
 .listeTaches {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-md);
 }
 
 .etat-vide {
@@ -348,8 +363,8 @@ textarea {
 .carteTache {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 14px;
-  padding: 18px;
+  border-radius: var(--radius-md);
+  padding: var(--spacing-lg);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -499,6 +514,10 @@ textarea {
   display: flex;
 }
 
+body:has(.fenetre-modal.ouverte) {
+  overflow: hidden;
+}
+
 .boite-modal {
   background-color: var(--color-surface);
   border-radius: 16px;
@@ -508,7 +527,10 @@ textarea {
 }
 
 .boite-formulaire {
+  height: min(620px, calc(100vh - 30px));
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   padding: 0;
   border-radius: 14px;
 }
@@ -553,11 +575,16 @@ textarea {
 #formulaireTache {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
 }
 
 .corps-formulaire {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   gap: 13px;
   padding: 16px 20px 10px;
 }
@@ -622,14 +649,23 @@ textarea {
   font-size: 12px;
 }
 
-@media (max-width: 480px) {
-  .boite-formulaire {
-    max-height: calc(100vh - 30px);
-    overflow-y: auto;
+@media (min-width: 768px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
   }
 
-  .deux-colonnes {
-    gap: 8px;
+  .listeTaches {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .stats {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .listeTaches {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 

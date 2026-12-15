@@ -23,6 +23,8 @@ const boutonConfirmerSuppression = document.getElementById(
   "confirmerSuppression",
 );
 const boutonAnnulerSuppression = document.getElementById("annulerSuppression");
+const boutonExporterTaches = document.getElementById("exporterTaches");
+const champImporterTaches = document.getElementById("importerTaches");
 
 const champRecherche = document.getElementById("rechercherTache");
 const filtrePriorite = document.getElementById("filtrePriorite");
@@ -72,7 +74,8 @@ function ouvrirModification(idTache, boutonOrigine) {
   if (champPriorite) champPriorite.value = tache.priority || "Moyenne";
   if (champCategorie) champCategorie.value = tache.category || "Travail";
   if (champEcheance) champEcheance.value = tache.dueDate || "";
-  if (boutonEnregistrer) boutonEnregistrer.textContent = "Enregistrer les modifications";
+  if (boutonEnregistrer)
+    boutonEnregistrer.textContent = "Enregistrer les modifications";
   if (champStatut) {
     champStatut.value = tache.status;
     champStatut.disabled = false;
@@ -163,8 +166,9 @@ if (formulaireTache) {
     closeModal(modaleTache);
     render();
     if (idTacheModifiee) {
-      const boutonModifier = [...document.querySelectorAll('[data-action="edit"]')]
-        .find((bouton) => bouton.dataset.id === idTacheModifiee);
+      const boutonModifier = [
+        ...document.querySelectorAll('[data-action="edit"]'),
+      ].find((bouton) => bouton.dataset.id === idTacheModifiee);
       (boutonModifier || boutonNouvelleTache)?.focus();
     }
   });
@@ -198,6 +202,7 @@ document.addEventListener("click", (event) => {
     .forEach((btn) => btn.classList.remove("actif"));
   boutonFiltre.classList.add("actif");
   state.filters.status = valeurStatut;
+  mettreAJourRechercheDansURL();
   render();
 });
 
@@ -206,6 +211,7 @@ if (champRecherche) {
     "input",
     debounce((event) => {
       state.filters.query = event.target.value;
+      mettreAJourRechercheDansURL();
       render();
     }, 300),
   );
@@ -214,6 +220,7 @@ if (champRecherche) {
 if (filtrePriorite) {
   filtrePriorite.addEventListener("change", (event) => {
     state.filters.priority = event.target.value;
+    mettreAJourRechercheDansURL();
     render();
   });
 }
@@ -221,6 +228,7 @@ if (filtrePriorite) {
 if (filtreCategorie) {
   filtreCategorie.addEventListener("change", (event) => {
     state.filters.category = event.target.value;
+    mettreAJourRechercheDansURL();
     render();
   });
 }
@@ -228,6 +236,7 @@ if (filtreCategorie) {
 if (triTaches) {
   triTaches.addEventListener("change", (event) => {
     state.sortBy = event.target.value;
+    mettreAJourRechercheDansURL();
     render();
   });
 }
@@ -262,6 +271,14 @@ if (boutonConfirmerSuppression) {
   });
 }
 
+if (boutonExporterTaches) {
+  boutonExporterTaches.addEventListener("click", exporterTaches);
+}
+
+if (champImporterTaches){
+  champImporterTaches.addEventListener("change", importerTachesDepuisJson,);
+}
+
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
     if (modaleTache && modaleTache.classList.contains("ouverte")) {
@@ -273,8 +290,137 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+function exporterTaches() {
+  const donnees = {
+    version: 2,
+    tasks: state.tasks,
+  };
+  const contenuJson = JSON.stringify(donnees, null, 2);
+  const blob = new Blob([contenuJson], {
+    type: "application/json",
+  });
+  const url = URL.createObjectURL(blob);
+  const lien = document.createElement("a");
+  lien.href = url;
+  lien.download = "taskflow-taches.json";
+  lien.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+function importerTachesDepuisJson(event) {
+  const fichier = event.target.files[0];
+  if (!fichier) return;
+  const lecteur = new FileReader();
+  lecteur.onload = () => {
+    try {
+      const contenu = JSON.parse(lecteur.result);
+      if (!Array.isArray(contenu.tasks)) {
+        throw new Error("Le fichier ne contient pas de tableau de tasks");
+      }
+      const erreurs = contenu.tasks
+        .map((tache) => validateTask(tache))
+        .filter((erreur) => Object.keys(erreur).length > 0);
+      if (erreurs.length > 0) {
+        throw new Error("Une ou plusieurs tâches sont invalides");
+      }
+      setTasks(contenu.tasks);
+      saveTasks(state.tasks);
+      render();
+      event.target.value = "";
+    } catch (erreur) {
+      console.error("Import JSON impossible :", erreur);
+      alert("Le fichier selectionné n'est pas un JSON TaskFlow valide");
+    }
+  };
+  lecteur.readAsText(fichier);
+}
+
+function chargerRechercheDepuisURL() {
+  const parametres = new URLSearchParams(window.location.search);
+  state.filters.query = parametres.get("q") || "";
+  const statut = parametres.get("status");
+  const statutsValides = ["ALL", "todo", "doing", "done"];
+  state.filters.status = statutsValides.includes(statut) ? statut : "ALL";
+  document.querySelectorAll(".filtre").forEach((bouton) => {
+    bouton.classList.toggle(
+      "actif",
+      bouton.getAttribute("data-statut") === state.filters.status,
+    );
+  });
+
+  const priorite = parametres.get("priority");
+  const prioriteValides = ["ALL", "Basse", "Moyenne", "Haute"];
+  state.filters.priority = prioriteValides.includes(priorite)
+    ? priorite
+    : "ALL";
+  if (filtrePriorite) {
+    filtrePriorite.value = state.filters.priority;
+  }
+
+  const categorie = parametres.get("category");
+  const categorieValides = ["ALL", "Travail", "Personnel", "Etudes", "Autres"];
+  state.filters.category = categorieValides.includes(categorie)
+    ? categorie
+    : "ALL";
+  if (filtreCategorie) {
+    filtreCategorie.value = state.filters.category;
+  }
+
+  const tri = parametres.get("sort");
+  const triValides = ["default", "title", "dueDate"];
+  state.sortBy = triValides.includes(tri) ? tri : "default";
+  if (triTaches) {
+    triTaches.value = state.sortBy;
+  }
+
+  if (champRecherche) {
+    champRecherche.value = state.filters.query;
+  }
+}
+
+function mettreAJourRechercheDansURL() {
+  const url = new URL(window.location.href);
+  const recherche = state.filters.query.trim();
+
+  if (recherche) {
+    url.searchParams.set("q", recherche);
+  } else {
+    url.searchParams.delete("q");
+  }
+
+  if (state.filters.status !== "ALL") {
+    url.searchParams.set("status", state.filters.status);
+  } else {
+    url.searchParams.delete("status");
+  }
+
+  if (state.filters.priority !== "ALL") {
+    url.searchParams.set("priority", state.filters.priority);
+  } else {
+    url.searchParams.delete("priority");
+  }
+
+  if (state.filters.category !== "ALL") {
+    url.searchParams.set("category", state.filters.category);
+  } else {
+    url.searchParams.delete("category");
+  }
+
+  if (state.sortBy !== "default") {
+    url.searchParams.set("sort", state.sortBy);
+  } else {
+    url.searchParams.delete("sort");
+  }
+  window.history.replaceState(
+    null,
+    "",
+    `${url.pathname}${url.search}${url.hash}`,
+  );
+}
+
 function init() {
   setTasks(loadTasks());
+  chargerRechercheDepuisURL();
   render();
 }
 

@@ -82,9 +82,9 @@ export function createTaskCard(tache, recherche = "") {
     haut.append(creerBadge(tache.category, "badge--basse"));
   }
 
-  // if (isOverdue(tache)) {
-  //   haut.append(creerBadge("En retard", "badge--haute"));
-  // }
+  if (isOverdue(tache)) {
+    haut.append(creerBadge("En retard", "badge--haute"));
+  }
 
   const corps = document.createElement("div");
   corps.className = "contenuCarte";
@@ -200,11 +200,29 @@ export function renderStats(statistiques) {
   definirTexte("tachesAttente", statistiques.todo);
   definirTexte("tachesCours", statistiques.doing);
   definirTexte("tachesTermine", statistiques.done);
+  definirTexte("tachesRetard", statistiques.overdue);
 
   definirTexte("countTous", statistiques.total);
   definirTexte("countAttente", statistiques.todo);
   definirTexte("countCours", statistiques.doing);
   definirTexte("countTermine", statistiques.done);
+  
+
+  const conteneurCategories = document.getElementById("statistiquesCategories");
+
+  if (conteneurCategories){
+    conteneurCategories.textContent = "";
+    Object.entries(statistiques.byCategory).forEach(([categorie, nombre]) => {
+      const carte = document.createElement("div");
+      carte.className = "stat";
+      const libelle = document.createElement("p");
+      libelle.textContent = categorie;
+      const total = document.createElement("h3");
+      total.textContent = String(nombre);
+      carte.append(libelle, total);
+      conteneurCategories.append(carte);
+    });
+  }
 
   const pourcentage =
     statistiques.total > 0
@@ -227,17 +245,43 @@ export function openModal(modale, elementOuvrant = null) {
   modale.dataset.openerFocused = elementOuvrant ? "true" : "false";
   modale._opener = elementOuvrant || document.activeElement;
   modale.classList.add("ouverte");
+  modale._gestionnaireTab = (event) => piegerLeFocus(event, modale);
+  modale.addEventListener("keydown", modale._gestionnaireTab);
+  // modale.addEventListener("keydown", (event) =>{
+  //   piegerLeFocus(event, modale);
+  // })
 
-  const elementFocus = modale.querySelector(
-    "input, select, textarea, button",
-  );
+  const elementFocus = modale.querySelector("input, select, textarea, button");
   if (elementFocus) {
     elementFocus.focus();
   }
 }
 
+function piegerLeFocus(event, modale){
+  if (event.key !== "Tab") return;
+  const elements = modale.querySelectorAll(
+    'button:not([disabled]), input:not([disabled]), ' +
+    'select:not([disabled]), textarea:not([disabled]), [tabindex]:not[tabindex="-1"]'
+  );
+  if (elements.length === 0) return;
+  const premier = elements[0];
+  const dernier = elements[elements.length - 1];
+  if (event.shiftKey && document.activeElement === premier){
+    event.preventDefault();
+    dernier.focus();
+  }
+  if (!event.shiftKey && document.activeElement === dernier){
+    event.preventDefault();
+    premier.focus();
+  }
+}
+
 export function closeModal(modale) {
   if (!modale) return;
+  if (modale._gestionnaireTab){
+    modale.removeEventListener("keydown", modale._gestionnaireTab);
+    modale._gestionnaireTab = null;
+  }
   modale.classList.remove("ouverte");
   if (modale._opener && typeof modale._opener.focus === "function") {
     modale._opener.focus();

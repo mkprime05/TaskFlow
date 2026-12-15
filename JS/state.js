@@ -7,7 +7,7 @@ export const STATUS = Object.freeze({
 export const STATUS_LABEL = Object.freeze({
   [STATUS.TODO]: "En attente",
   [STATUS.DOING]: "En cours",
-  [STATUS.DONE]: "Terminée",
+  [STATUS.DONE]: "Terminée",                                              
 });
 
 export const PRIORITY = Object.freeze({

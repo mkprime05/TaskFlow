@@ -18,13 +18,9 @@ export function loadTasks(){
 }
 
 export function saveTasks(tasks) {
-  try {
     const payload = {
       version: STORAGE_VERSION,
       tasks: tasks,
     };
     localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-  } catch (error) {
-    console.error("Impossible d'enregistrer les tâches :", error);
-  }
 }

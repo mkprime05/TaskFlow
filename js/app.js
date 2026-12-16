@@ -24,6 +24,7 @@ const boutonConfirmerSuppression = document.getElementById(
 );
 const boutonAnnulerSuppression = document.getElementById("annulerSuppression");
 const boutonExporterTaches = document.getElementById("exporterTaches");
+const boutonImporterTaches = document.getElementById("boutonImporterTaches");
 const champImporterTaches = document.getElementById("importerTaches");
 
 const champRecherche = document.getElementById("rechercherTache");
@@ -110,13 +111,16 @@ function reinitialiserFiltres() {
   if (champRecherche) champRecherche.value = "";
   if (filtrePriorite) filtrePriorite.value = "ALL";
   if (filtreCategorie) filtreCategorie.value = "ALL";
-  const boutonsFiltres = document.querySelectorAll(".filtre");
+  const boutonsFiltres = document.querySelectorAll(
+    ".filtres-statut__bouton",
+  );
   boutonsFiltres.forEach((bouton) => {
-    bouton.classList.remove("actif");
+    bouton.classList.remove("filtres-statut__bouton--actif");
     if (bouton.getAttribute("data-statut") === "ALL") {
-      bouton.classList.add("actif");
+      bouton.classList.add("filtres-statut__bouton--actif");
     }
   });
+  mettreAJourRechercheDansURL();
   render();
 }
 
@@ -193,14 +197,16 @@ if (listeTachesEl) {
 }
 
 document.addEventListener("click", (event) => {
-  const boutonFiltre = event.target.closest(".filtre");
+  const boutonFiltre = event.target.closest(".filtres-statut__bouton");
   if (!boutonFiltre) return;
   const valeurStatut = boutonFiltre.getAttribute("data-statut");
   if (!valeurStatut) return;
   document
-    .querySelectorAll(".filtre")
-    .forEach((btn) => btn.classList.remove("actif"));
-  boutonFiltre.classList.add("actif");
+    .querySelectorAll(".filtres-statut__bouton")
+    .forEach((btn) =>
+      btn.classList.remove("filtres-statut__bouton--actif"),
+    );
+  boutonFiltre.classList.add("filtres-statut__bouton--actif");
   state.filters.status = valeurStatut;
   mettreAJourRechercheDansURL();
   render();
@@ -275,16 +281,28 @@ if (boutonExporterTaches) {
   boutonExporterTaches.addEventListener("click", exporterTaches);
 }
 
-if (champImporterTaches){
-  champImporterTaches.addEventListener("change", importerTachesDepuisJson,);
+if (boutonImporterTaches && champImporterTaches) {
+  boutonImporterTaches.addEventListener("click", () => {
+    champImporterTaches.click();
+  });
+}
+
+if (champImporterTaches) {
+  champImporterTaches.addEventListener("change", importerTachesDepuisJson);
 }
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") {
-    if (modaleTache && modaleTache.classList.contains("ouverte")) {
+    if (
+      modaleTache &&
+      modaleTache.classList.contains("fenetre-modal--ouverte")
+    ) {
       closeModal(modaleTache);
     }
-    if (modaleSuppression && modaleSuppression.classList.contains("ouverte")) {
+    if (
+      modaleSuppression &&
+      modaleSuppression.classList.contains("fenetre-modal--ouverte")
+    ) {
       closeModal(modaleSuppression);
     }
   }
@@ -327,9 +345,9 @@ function importerTachesDepuisJson(event) {
       saveTasks(state.tasks);
       render();
       event.target.value = "";
-    } catch (erreur) {
-      console.error("Import JSON impossible :", erreur);
-      alert("Le fichier selectionné n'est pas un JSON TaskFlow valide");
+    } catch {
+      event.target.value = "";
+      alert("Le fichier sélectionné n'est pas un JSON TaskFlow valide");
     }
   };
   lecteur.readAsText(fichier);
@@ -341,12 +359,14 @@ function chargerRechercheDepuisURL() {
   const statut = parametres.get("status");
   const statutsValides = ["ALL", "todo", "doing", "done"];
   state.filters.status = statutsValides.includes(statut) ? statut : "ALL";
-  document.querySelectorAll(".filtre").forEach((bouton) => {
-    bouton.classList.toggle(
-      "actif",
-      bouton.getAttribute("data-statut") === state.filters.status,
-    );
-  });
+  document
+    .querySelectorAll(".filtres-statut__bouton")
+    .forEach((bouton) => {
+      bouton.classList.toggle(
+        "filtres-statut__bouton--actif",
+        bouton.getAttribute("data-statut") === state.filters.status,
+      );
+    });
 
   const priorite = parametres.get("priority");
   const prioriteValides = ["ALL", "Basse", "Moyenne", "Haute"];

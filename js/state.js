@@ -10,19 +10,6 @@ export const STATUS_LABEL = Object.freeze({
   [STATUS.DONE]: "Terminée",                                              
 });
 
-export const PRIORITY = Object.freeze({
-  LOW: "Basse",
-  MEDIUM: "Moyenne",
-  HIGH: "Haute",
-});
-
-export const CATEGORIES = Object.freeze([
-  "Travail",
-  "Personnel",
-  "Etudes",
-  "Autres",
-]);
-
 export const state = {
   tasks: [],
   filters: {

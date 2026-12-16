@@ -9,7 +9,9 @@ export function validateTask({ title, status }) {
   } else if (title.trim().length > 80) {
     errors.title = "80 caractères maximum";
   }
-  if (status && !validStatues.includes(status)) {
+  if (!status) {
+    errors.status = "Le statut est obligatoire";
+  }else if (!validStatues.includes(status)){
     errors.status = "Statut invalide";
   }
   return errors;

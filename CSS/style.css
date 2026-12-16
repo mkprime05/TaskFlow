@@ -52,13 +52,13 @@ header {
   gap: var(--spacing-md);
 }
 
-.logo {
+.entete__logo {
   display: flex;
   align-items: center;
   gap: 12px;
 }
 
-.icone-logo {
+.entete__logo-icone {
   width: 40px;
   height: 40px;
   background-color: var(--color-primary);
@@ -71,12 +71,12 @@ header {
   font-weight: bold;
 }
 
-.logo h1 {
+.entete__logo-titre {
   font-family: "Space Grotesk", sans-serif;
   font-size: 22px;
 }
 
-.logo p {
+.entete__logo-description {
   color: var(--color-muted);
   font-size: 13px;
 }
@@ -92,27 +92,27 @@ button {
   cursor: pointer;
 }
 
-.bouton-principal {
+.bouton--principal {
   background-color: var(--color-primary);
   color: var(--color-surface);
 }
 
-.bouton-principal:hover {
+.bouton--principal:hover {
   opacity: 0.92;
 }
 
-.bouton-secondaire {
+.bouton--secondaire {
   background-color: var(--color-surface);
   color: var(--color-text);
   border-color: var(--color-border);
 }
 
-.bouton-danger {
+.bouton--danger {
   background-color: var(--color-danger);
   color: var(--color-surface);
 }
 
-.bouton-danger:hover {
+.bouton--danger:hover {
   opacity: 0.92;
 }
 
@@ -132,20 +132,20 @@ section h2 {
   margin-bottom: 16px;
 }
 
-.stats {
+.statistiques {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-md);
 }
 
-.stat {
+.statistiques__carte {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   padding: var(--spacing-lg);
 }
 
-.stat p {
+.statistiques__libelle {
   color: var(--color-muted);
   font-size: 13px;
   font-weight: 500;
@@ -155,35 +155,35 @@ section h2 {
   gap: 8px;
 }
 
-.stat h3 {
+.statistiques__valeur {
   font-family: "Space Grotesk", sans-serif;
   font-size: 28px;
 }
 
-.point {
+.indicateur {
   width: 8px;
   height: 8px;
   border-radius: 999px;
   display: inline-block;
 }
 
-.point-total {
+.indicateur--total {
   background-color: var(--color-primary);
 }
 
-.point-attente {
+.indicateur--attente {
   background-color: #D97706;
 }
 
-.point-cours {
+.indicateur--cours {
   background-color: #2563EB;
 }
 
-.point-terminee {
+.indicateur--terminee {
   background-color: var(--color-success);
 }
 
-.point-retard {
+.indicateur--retard {
   background-color: var(--color-danger);
 }
 
@@ -195,7 +195,7 @@ section h2 {
   margin-top: 15px;
 }
 
-.progressionTexte {
+.progression__texte {
   display: flex;
   justify-content: space-between;
   margin-bottom: 10px;
@@ -207,7 +207,7 @@ section h2 {
   font-size: 13px;
 }
 
-.barre {
+.progression__barre {
   width: 100%;
   height: 8px;
   background-color: var(--color-bg);
@@ -215,13 +215,13 @@ section h2 {
   overflow: hidden;
 }
 
-#barreProgression {
+.progression__remplissage {
   width: 0%;
   height: 100%;
   background-color: var(--color-primary);
 }
 
-.titreRecherche {
+.mes-taches__entete {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
@@ -236,7 +236,7 @@ section h2 {
   flex-wrap: wrap;
 }
 
-.recherche div {
+.recherche__champ {
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -271,22 +271,22 @@ textarea {
   resize: vertical;
 }
 
-.recherche input {
+.recherche__champ input {
   width: 230px;
 }
 
-.recherche select {
+.recherche__champ select {
   width: 150px;
 }
 
-.filtresStatut {
+.filtres-statut {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   margin-bottom: 18px;
 }
 
-.filtre {
+.filtres-statut__bouton {
   border-radius: 999px;
   background-color: var(--color-surface);
   color: var(--color-text);
@@ -294,13 +294,13 @@ textarea {
   font-size: 13px;
 }
 
-.filtre.actif {
+.filtres-statut__bouton--actif {
   background-color: var(--color-text);
   color: var(--color-surface);
   border-color: var(--color-text);
 }
 
-.listeTaches {
+.liste-taches {
   display: grid;
   grid-template-columns: 1fr;
   gap: var(--spacing-md);
@@ -360,7 +360,7 @@ textarea {
   background-color: var(--color-bg);
 }
 
-.carteTache {
+.carte-tache {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
@@ -370,7 +370,7 @@ textarea {
   justify-content: space-between;
 }
 
-.hautCarte {
+.carte-tache__entete {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
@@ -414,18 +414,18 @@ textarea {
   color: var(--color-muted);
 }
 
-.contenuCarte h3 {
+.carte-tache__contenu h3 {
   font-size: 16px;
   font-weight: 600;
   margin-bottom: 6px;
 }
 
-.contenuCarte p {
+.carte-tache__contenu p {
   font-size: 14px;
   color: var(--color-muted);
 }
 
-.basCarte {
+.carte-tache__pied {
   border-top: 1px solid var(--color-border);
   margin-top: 15px;
   padding-top: 12px;
@@ -435,17 +435,17 @@ textarea {
   gap: 10px;
 }
 
-.basCarte p {
+.carte-tache__pied p {
   font-size: 13px;
   color: var(--color-muted);
 }
 
-.actionsCarte {
+.carte-tache__actions {
   display: flex;
   gap: 6px;
 }
 
-.btn-action {
+.bouton-action {
   position: relative;
   min-height: 36px;
   width: 36px;
@@ -460,11 +460,11 @@ textarea {
   justify-content: center;
 }
 
-.btn-action:hover {
+.bouton-action:hover {
   background-color: var(--color-bg);
 }
 
-.btn-action::after {
+.bouton-action::after {
   content: attr(data-info);
   position: absolute;
   bottom: calc(100% + 6px);
@@ -483,15 +483,15 @@ textarea {
   transition: opacity 0.15s ease;
 }
 
-.btn-action:hover::after {
+.bouton-action:hover::after {
   opacity: 1;
 }
 
-.boutonSupprimer {
+.bouton-action--supprimer {
   color: var(--color-danger);
 }
 
-.boutonSupprimer:hover {
+.bouton-action--supprimer:hover {
   background-color: var(--prio-haute);
 }
 
@@ -510,15 +510,15 @@ textarea {
   background-color: rgba(20, 23, 31, 0.55);
 }
 
-.fenetre-modal.ouverte {
+.fenetre-modal--ouverte {
   display: flex;
 }
 
-body:has(.fenetre-modal.ouverte) {
+body:has(.fenetre-modal--ouverte) {
   overflow: hidden;
 }
 
-.boite-modal {
+.fenetre-modal__boite {
   background-color: var(--color-surface);
   border-radius: 16px;
   padding: 20px 22px;
@@ -526,7 +526,7 @@ body:has(.fenetre-modal.ouverte) {
   max-width: 430px;
 }
 
-.boite-formulaire {
+.fenetre-modal__boite--formulaire {
   height: min(620px, calc(100vh - 30px));
   overflow: hidden;
   display: flex;
@@ -535,7 +535,7 @@ body:has(.fenetre-modal.ouverte) {
   border-radius: 14px;
 }
 
-.entete-modal {
+.fenetre-modal__entete {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -543,13 +543,13 @@ body:has(.fenetre-modal.ouverte) {
   border-bottom: 1px solid var(--color-border);
 }
 
-.entete-modal h2 {
+.fenetre-modal__entete h2 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 18px;
   margin-bottom: 0;
 }
 
-.bouton-croix {
+.bouton--croix {
   min-height: 36px;
   width: 36px;
   padding: 0;
@@ -562,12 +562,12 @@ body:has(.fenetre-modal.ouverte) {
   justify-content: center;
 }
 
-.bouton-croix:hover {
+.bouton--croix:hover {
   background-color: var(--color-bg);
   color: var(--color-text);
 }
 
-.etoile-rouge {
+.fenetre-modal__obligatoire {
   color: var(--color-danger);
   font-weight: 600;
 }
@@ -579,7 +579,7 @@ body:has(.fenetre-modal.ouverte) {
   min-height: 0;
 }
 
-.corps-formulaire {
+.fenetre-modal__corps {
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -589,13 +589,13 @@ body:has(.fenetre-modal.ouverte) {
   padding: 16px 20px 10px;
 }
 
-.groupe-champ {
+.fenetre-modal__champ {
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.groupe-champ label {
+.fenetre-modal__champ label {
   color: var(--color-text);
   font-size: 12px;
   font-weight: 600;
@@ -615,26 +615,26 @@ body:has(.fenetre-modal.ouverte) {
   line-height: 1.4;
 }
 
-.deux-colonnes {
+.fenetre-modal__colonnes {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
 
-.aide-statut {
+.fenetre-modal__aide {
   font-size: 11px;
   color: var(--color-muted);
   margin-top: -8px;
 }
 
-.boutons-modal {
+.fenetre-modal__actions {
   display: flex;
   justify-content: flex-end;
   gap: 10px;
   margin-top: 6px;
 }
 
-.boite-formulaire .boutons-modal {
+.fenetre-modal__boite--formulaire .fenetre-modal__actions {
   gap: 8px;
   margin-top: 0;
   padding: 12px 18px;
@@ -642,7 +642,7 @@ body:has(.fenetre-modal.ouverte) {
   background-color: #F9FAFB;
 }
 
-.boite-formulaire .boutons-modal button {
+.fenetre-modal__boite--formulaire .fenetre-modal__actions button {
   min-height: 36px;
   padding: 8px 14px;
   border-radius: 8px;
@@ -650,37 +650,37 @@ body:has(.fenetre-modal.ouverte) {
 }
 
 @media (min-width: 768px) {
-  .stats {
+  .statistiques {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .listeTaches {
+  .liste-taches {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (min-width: 1024px) {
-  .stats {
+  .statistiques {
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 
-  .listeTaches {
+  .liste-taches {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-.boite-suppression {
+.fenetre-modal__boite--suppression {
   max-width: 410px;
 }
 
-.contenu-suppression {
+.fenetre-modal__suppression-contenu {
   display: flex;
   align-items: flex-start;
   gap: 16px;
   margin-bottom: 22px;
 }
 
-.icone-suppression {
+.fenetre-modal__suppression-icone {
   width: 44px;
   height: 44px;
   min-width: 44px;
@@ -693,31 +693,31 @@ body:has(.fenetre-modal.ouverte) {
   font-size: 18px;
 }
 
-.contenu-suppression h2 {
+.fenetre-modal__suppression-contenu h2 {
   font-family: "Space Grotesk", sans-serif;
   font-size: 20px;
   margin-bottom: 6px;
   color: var(--color-text);
 }
 
-.contenu-suppression p {
+.fenetre-modal__suppression-contenu p {
   font-size: 14px;
   color: var(--color-muted);
   line-height: 1.5;
 }
 
-.ligne-titre {
+.carte-tache__ligne-titre {
   display: flex;
   align-items: center;
   gap: 10px;
   margin-bottom: 6px;
 }
 
-.ligne-titre h3 {
+.carte-tache__ligne-titre h3 {
   margin-bottom: 0;
 }
 
-.cercle-statut {
+.bouton-statut {
   position: relative;
   min-width: 22px;
   width: 22px;
@@ -735,17 +735,17 @@ body:has(.fenetre-modal.ouverte) {
   justify-content: center;
 }
 
-.cercle-statut:hover {
+.bouton-statut:hover {
   border-color: var(--color-success);
 }
 
-.cercle-statut.coche {
+.bouton-statut--coche {
   background-color: var(--color-success);
   border-color: var(--color-success);
   color: var(--color-surface);
 }
 
-.cercle-statut::after {
+.bouton-statut::after {
   content: attr(data-infobulle);
   position: absolute;
   bottom: calc(100% + 6px);
@@ -764,6 +764,6 @@ body:has(.fenetre-modal.ouverte) {
   transition: opacity 0.15s ease;
 }
 
-.cercle-statut:hover::after {
+.bouton-statut:hover::after {
   opacity: 1;
 }

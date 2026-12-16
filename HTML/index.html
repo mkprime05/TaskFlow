@@ -10,23 +10,23 @@
   <body>
     <header>
       <div class="entete">
-        <div class="logo">
-          <div class="icone-logo">✓</div>
+        <div class="entete__logo">
+          <div class="entete__logo-icone">✓</div>
           <div>
-            <h1>TaskFlow</h1>
-            <p>Gérez vos tâches du quotidien</p>
+            <h1 class="entete__logo-titre">TaskFlow</h1>
+            <p class="entete__logo-description">Gérez vos tâches du quotidien</p>
           </div>
         </div>
-        <button type="button" id="nouvelleTache" class="bouton-principal">
+        <button type="button" id="nouvelleTache" class="bouton bouton--principal">
           + Nouvelle tâche
         </button>
-        <button type="button" id="exporterTaches" class="bouton-secondaire">
+        <button type="button" id="exporterTaches" class="bouton bouton--secondaire">
           Exporter JSON
         </button>
 
-        <label for="importerTaches" class="bouton-secondaire">
+        <button type="button" id="boutonImporterTaches" class="bouton bouton--secondaire">
           Importer JSON
-        </label>
+        </button>
 
         <input
           type="file"
@@ -37,47 +37,47 @@
       </div>
     </header>
     <main>
-      <section class="tableauBord">
+      <section class="tableau-bord">
         <h2>Tableau de bord</h2>
-        <div class="stats">
-          <div class="stat">
-            <p><span class="point point-total"></span>Total</p>
-            <h3 id="totalTaches">0</h3>
+        <div class="statistiques">
+          <div class="statistiques__carte">
+            <p class="statistiques__libelle"><span class="indicateur indicateur--total"></span>Total</p>
+            <h3 class="statistiques__valeur" id="totalTaches">0</h3>
           </div>
-          <div class="stat">
-            <p><span class="point point-attente"></span>En attente</p>
-            <h3 id="tachesAttente">0</h3>
+          <div class="statistiques__carte">
+            <p class="statistiques__libelle"><span class="indicateur indicateur--attente"></span>En attente</p>
+            <h3 class="statistiques__valeur" id="tachesAttente">0</h3>
           </div>
-          <div class="stat">
-            <p><span class="point point-cours"></span>En cours</p>
-            <h3 id="tachesCours">0</h3>
+          <div class="statistiques__carte">
+            <p class="statistiques__libelle"><span class="indicateur indicateur--cours"></span>En cours</p>
+            <h3 class="statistiques__valeur" id="tachesCours">0</h3>
           </div>
-          <div class="stat">
-            <p><span class="point point-terminee"></span>Terminées</p>
-            <h3 id="tachesTermine">0</h3>
+          <div class="statistiques__carte">
+            <p class="statistiques__libelle"><span class="indicateur indicateur--terminee"></span>Terminées</p>
+            <h3 class="statistiques__valeur" id="tachesTermine">0</h3>
           </div>
-          <div class="stat">
-            <p><span class="point point-retard"></span>En retard</p>
-            <h3 id="tachesRetard">0</h3>
+          <div class="statistiques__carte">
+            <p class="statistiques__libelle"><span class="indicateur indicateur--retard"></span>En retard</p>
+            <h3 class="statistiques__valeur" id="tachesRetard">0</h3>
           </div>
         </div>
         <h3>Tâches par catégorie</h3>
-        <div id="statistiquesCategories" class="stats"></div>
+        <div id="statistiquesCategories" class="statistiques"></div>
         <div class="progression">
-          <div class="progressionTexte">
+          <div class="progression__texte">
             <p>Progression globale</p>
             <p id="texteProgression">0 terminée sur 0 · 0 %</p>
           </div>
-          <div class="barre">
-            <div id="barreProgression"></div>
+          <div class="progression__barre">
+            <div class="progression__remplissage" id="barreProgression"></div>
           </div>
         </div>
       </section>
-      <section class="mesTaches">
-        <div class="titreRecherche">
+      <section class="mes-taches">
+        <div class="mes-taches__entete">
           <h2>Mes tâches</h2>
           <div class="recherche">
-            <div>
+            <div class="recherche__champ">
               <label for="rechercherTache">Rechercher</label>
               <input
                 type="text"
@@ -85,7 +85,7 @@
                 placeholder="Titre ou description..."
               />
             </div>
-            <div>
+            <div class="recherche__champ">
               <label for="filtrePriorite">Priorité</label>
               <select id="filtrePriorite">
                 <option value="ALL">Toutes</option>
@@ -94,7 +94,7 @@
                 <option value="Haute">Haute</option>
               </select>
             </div>
-            <div>
+            <div class="recherche__champ">
               <label for="trierTaches">Trier par</label>
               <select id="trierTaches">
                 <option value="default">Ordre par défaut</option>
@@ -102,7 +102,7 @@
                 <option value="dueDate">Date d'échéance</option>
               </select>
             </div>
-            <div>
+            <div class="recherche__champ">
               <label for="filtreCategorie">Catégorie</label>
               <select id="filtreCategorie">
                 <option value="ALL">Toutes</option>
@@ -114,21 +114,21 @@
             </div>
           </div>
         </div>
-        <div class="filtresStatut">
-          <button type="button" class="filtre actif" data-statut="ALL">
+        <div class="filtres-statut">
+          <button type="button" class="filtres-statut__bouton filtres-statut__bouton--actif" data-statut="ALL">
             Toutes (<span id="countTous">0</span>)
           </button>
-          <button type="button" class="filtre" data-statut="todo">
+          <button type="button" class="filtres-statut__bouton" data-statut="todo">
             En attente (<span id="countAttente">0</span>)
           </button>
-          <button type="button" class="filtre" data-statut="doing">
+          <button type="button" class="filtres-statut__bouton" data-statut="doing">
             En cours (<span id="countCours">0</span>)
           </button>
-          <button type="button" class="filtre" data-statut="done">
+          <button type="button" class="filtres-statut__bouton" data-statut="done">
             Terminées (<span id="countTermine">0</span>)
           </button>
         </div>
-        <div id="listeTaches" class="listeTaches"></div>
+        <div id="listeTaches" class="liste-taches"></div>
       </section>
     </main>
     <div
@@ -138,23 +138,23 @@
       aria-modal="true"
       aria-labelledby="titreFormulaire"
     >
-      <div class="boite-modal boite-formulaire">
-        <div class="entete-modal">
+      <div class="fenetre-modal__boite fenetre-modal__boite--formulaire">
+        <div class="fenetre-modal__entete">
           <h2 id="titreFormulaire">Modifier la tâche</h2>
           <button
             type="button"
             id="fermerCroixModal"
-            class="bouton-croix"
+            class="bouton bouton--croix"
             aria-label="Fermer la fenêtre"
           >
             ×
           </button>
         </div>
         <form id="formulaireTache">
-          <div class="corps-formulaire">
-            <div class="groupe-champ">
+          <div class="fenetre-modal__corps">
+            <div class="fenetre-modal__champ">
               <label for="titreTache"
-                >Titre <span class="etoile-rouge">*</span></label
+                >Titre <span class="fenetre-modal__obligatoire">*</span></label
               >
               <input
                 type="text"
@@ -164,7 +164,7 @@
                 maxlength="80"
               />
             </div>
-            <div class="groupe-champ">
+            <div class="fenetre-modal__champ">
               <label for="descriptionTache">Description</label>
               <textarea
                 id="descriptionTache"
@@ -172,8 +172,8 @@
                 placeholder="Détails de la tâche (facultatif)"
               ></textarea>
             </div>
-            <div class="deux-colonnes">
-              <div class="groupe-champ">
+            <div class="fenetre-modal__colonnes">
+              <div class="fenetre-modal__champ">
                 <label for="prioriteTache">Priorité</label>
                 <select id="prioriteTache">
                   <option value="Basse">Basse</option>
@@ -181,12 +181,12 @@
                   <option value="Haute">Haute</option>
                 </select>
               </div>
-              <div class="groupe-champ">
+              <div class="fenetre-modal__champ">
                 <label for="echeanceTache">Date d'échéance</label>
                 <input type="date" id="echeanceTache" />
               </div>
             </div>
-            <div class="groupe-champ">
+            <div class="fenetre-modal__champ">
               <label for="categorieTache">Catégorie</label>
               <select id="categorieTache">
                 <option value="Travail">Travail</option>
@@ -195,7 +195,7 @@
                 <option value="Autres">Autres</option>
               </select>
             </div>
-            <div class="groupe-champ">
+            <div class="fenetre-modal__champ">
               <label for="statutTache">Statut</label>
               <select id="statutTache">
                 <option value="todo">En attente</option>
@@ -203,22 +203,22 @@
                 <option value="done">Terminée</option>
               </select>
             </div>
-            <p id="aideStatut" class="aide-statut">
+            <p id="aideStatut" class="fenetre-modal__aide">
               Une nouvelle tâche démarre toujours « En attente ».
             </p>
           </div>
-          <div class="boutons-modal">
+          <div class="fenetre-modal__actions">
             <button
               type="button"
               id="annulerModification"
-              class="bouton-secondaire"
+              class="bouton bouton--secondaire"
             >
               Annuler
             </button>
             <button
               type="submit"
               id="enregistrerTache"
-              class="bouton-principal"
+              class="bouton bouton--principal"
             >
               Créer la tâche
             </button>
@@ -233,9 +233,9 @@
       aria-modal="true"
       aria-labelledby="titreSuppression"
     >
-      <div class="boite-modal boite-suppression">
-        <div class="contenu-suppression">
-          <div class="icone-suppression">🗑️</div>
+      <div class="fenetre-modal__boite fenetre-modal__boite--suppression">
+        <div class="fenetre-modal__suppression-contenu">
+          <div class="fenetre-modal__suppression-icone">🗑️</div>
           <div>
             <h2 id="titreSuppression">Supprimer cette tâche ?</h2>
             <p id="messageSuppression">
@@ -243,20 +243,20 @@
             </p>
           </div>
         </div>
-        <div class="boutons-modal">
+        <div class="fenetre-modal__actions">
           <button
             type="button"
             id="annulerSuppression"
-            class="bouton-secondaire"
+            class="bouton bouton--secondaire"
           >
             Annuler
           </button>
-          <button type="button" id="confirmerSuppression" class="bouton-danger">
+          <button type="button" id="confirmerSuppression" class="bouton bouton--danger">
             Supprimer
           </button>
         </div>
       </div>
     </div>
-    <script type="module" src="../JS/app.js"></script>
+    <script type="module" src="../js/app.js"></script>
   </body>
 </html>

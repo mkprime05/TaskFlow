@@ -48,7 +48,7 @@ function creerBadge(texte, classeSupplementaire) {
 function creerButtonAction({ action, id, label, info, extraClass = "" }) {
   const bouton = document.createElement("button");
   bouton.type = "button";
-  bouton.className = `bouton-action ${extraClass}`.trim();
+  bouton.className = `btn-action ${extraClass}`.trim();
   bouton.dataset.action = action;
   bouton.dataset.id = id;
   bouton.setAttribute("aria-label", label);
@@ -58,10 +58,10 @@ function creerButtonAction({ action, id, label, info, extraClass = "" }) {
 
 export function createTaskCard(tache, recherche = "") {
   const article = document.createElement("article");
-  article.className = "carte-tache";
+  article.className = "carteTache";
 
   const haut = document.createElement("div");
-  haut.className = "carte-tache__entete";
+  haut.className = "hautCarte";
 
   const classeStatut =
     tache.status === STATUS.DONE
@@ -87,15 +87,15 @@ export function createTaskCard(tache, recherche = "") {
   }
 
   const corps = document.createElement("div");
-  corps.className = "carte-tache__contenu";
+  corps.className = "contenuCarte";
 
   const ligneTitre = document.createElement("div");
-  ligneTitre.className = "carte-tache__ligne-titre";
+  ligneTitre.className = "ligne-titre";
 
   const boutonBasculer = document.createElement("button");
   boutonBasculer.type = "button";
   boutonBasculer.className =
-    tache.status === STATUS.DONE ? "bouton-statut bouton-statut--coche" : "bouton-statut";
+    tache.status === STATUS.DONE ? "cercle-statut coche" : "cercle-statut";
   boutonBasculer.dataset.action = "toggle";
   boutonBasculer.dataset.id = tache.id;
   boutonBasculer.setAttribute(
@@ -119,7 +119,7 @@ export function createTaskCard(tache, recherche = "") {
   corps.append(ligneTitre, description);
 
   const pied = document.createElement("div");
-  pied.className = "carte-tache__pied";
+  pied.className = "basCarte";
 
   const texteDate = document.createElement("p");
   texteDate.textContent = tache.dueDate
@@ -127,7 +127,7 @@ export function createTaskCard(tache, recherche = "") {
     : "Sans échéance";
 
   const actions = document.createElement("div");
-  actions.className = "carte-tache__actions";
+  actions.className = "actionsCarte";
 
   const boutonModifier = creerButtonAction({
     action: "edit",
@@ -142,7 +142,7 @@ export function createTaskCard(tache, recherche = "") {
     id: tache.id,
     label: "Supprimer la tâche",
     info: "Supprimer",
-    extraClass: "bouton-action--supprimer",
+    extraClass: "boutonSupprimer",
   });
   boutonSupprimer.textContent = "🗑️";
   actions.append(boutonModifier, boutonSupprimer);
@@ -206,19 +206,18 @@ export function renderStats(statistiques) {
   definirTexte("countAttente", statistiques.todo);
   definirTexte("countCours", statistiques.doing);
   definirTexte("countTermine", statistiques.done);
+  
 
   const conteneurCategories = document.getElementById("statistiquesCategories");
 
-  if (conteneurCategories) {
+  if (conteneurCategories){
     conteneurCategories.textContent = "";
     Object.entries(statistiques.byCategory).forEach(([categorie, nombre]) => {
       const carte = document.createElement("div");
-      carte.className = "statistiques__carte";
+      carte.className = "stat";
       const libelle = document.createElement("p");
-      libelle.className = "statistiques__libelle";
       libelle.textContent = categorie;
       const total = document.createElement("h3");
-      total.className = "statistiques__valeur";
       total.textContent = String(nombre);
       carte.append(libelle, total);
       conteneurCategories.append(carte);
@@ -243,10 +242,14 @@ export function renderStats(statistiques) {
 
 export function openModal(modale, elementOuvrant = null) {
   if (!modale) return;
+  modale.dataset.openerFocused = elementOuvrant ? "true" : "false";
   modale._opener = elementOuvrant || document.activeElement;
-  modale.classList.add("fenetre-modal--ouverte");
+  modale.classList.add("ouverte");
   modale._gestionnaireTab = (event) => piegerLeFocus(event, modale);
   modale.addEventListener("keydown", modale._gestionnaireTab);
+  // modale.addEventListener("keydown", (event) =>{
+  //   piegerLeFocus(event, modale);
+  // })
 
   const elementFocus = modale.querySelector("input, select, textarea, button");
   if (elementFocus) {
@@ -254,20 +257,20 @@ export function openModal(modale, elementOuvrant = null) {
   }
 }
 
-function piegerLeFocus(event, modale) {
+function piegerLeFocus(event, modale){
   if (event.key !== "Tab") return;
   const elements = modale.querySelectorAll(
-    "button:not([disabled]), input:not([disabled]), " +
-      'select:not([disabled]), textarea:not([disabled]),[tabindex]:not([tabindex="-1"])',
+    'button:not([disabled]), input:not([disabled]), ' +
+    'select:not([disabled]), textarea:not([disabled]), [tabindex]:not[tabindex="-1"]'
   );
   if (elements.length === 0) return;
   const premier = elements[0];
   const dernier = elements[elements.length - 1];
-  if (event.shiftKey && document.activeElement === premier) {
+  if (event.shiftKey && document.activeElement === premier){
     event.preventDefault();
     dernier.focus();
   }
-  if (!event.shiftKey && document.activeElement === dernier) {
+  if (!event.shiftKey && document.activeElement === dernier){
     event.preventDefault();
     premier.focus();
   }
@@ -275,11 +278,11 @@ function piegerLeFocus(event, modale) {
 
 export function closeModal(modale) {
   if (!modale) return;
-  if (modale._gestionnaireTab) {
+  if (modale._gestionnaireTab){
     modale.removeEventListener("keydown", modale._gestionnaireTab);
     modale._gestionnaireTab = null;
   }
-  modale.classList.remove("fenetre-modal--ouverte");
+  modale.classList.remove("ouverte");
   if (modale._opener && typeof modale._opener.focus === "function") {
     modale._opener.focus();
     modale._opener = null;
